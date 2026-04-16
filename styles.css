@@ -1,0 +1,73 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 224 71% 4%;
+    --foreground: 210 40% 98%;
+    --primary: 256 83% 65%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 220 30% 12%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 220 20% 14%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 256 83% 65%;
+    --accent-foreground: 210 40% 98%;
+    --border: 220 20% 18%;
+    --input: 220 20% 18%;
+    --ring: 256 83% 65%;
+    --chart-1: 330 80% 60%;
+    --chart-2: 190 90% 50%;
+    --chart-3: 140 70% 50%;
+    --chart-4: 43 90% 60%;
+    --chart-5: 27 90% 60%;
+    --radius: 1rem;
+  }
+
+  /* Force dark mode for a modern premium feel by default */
+  .dark {
+    --background: 224 71% 4%;
+    --foreground: 210 40% 98%;
+    --primary: 256 83% 65%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 220 30% 12%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 220 20% 14%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 256 83% 65%;
+    --accent-foreground: 210 40% 98%;
+    --border: 220 20% 18%;
+    --input: 220 20% 18%;
+    --ring: 256 83% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/30 selection:text-primary-foreground;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.36)];
+  }
+  .glass-panel {
+    @apply bg-background/40 backdrop-blur-2xl border border-white/5 shadow-2xl;
+  }
+  .glass-card {
+    @apply bg-gradient-to-br from-white/5 to-white/0 backdrop-blur-lg border border-white/10 shadow-xl;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-chart-2 to-chart-1;
+  }
+}
